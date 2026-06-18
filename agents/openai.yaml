@@ -1,0 +1,8 @@
+interface:
+  display_name: "Liquid Glass Design"
+  short_description: "Apple-style glass UI, SVG refraction, and clean-edge QA"
+  brand_color: "#8CB8FF"
+  default_prompt: "Use $liquid-glass-design to refine a web surface with Apple-like clear glass, SVG refraction, palette discipline, and screenshot-based edge cleanup."
+
+policy:
+  allow_implicit_invocation: true
