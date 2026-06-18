@@ -1,6 +1,6 @@
 ---
 name: liquid-glass-design
-description: Apple Liquid Glass frontend design and implementation guidance for web UI polish, SVG displacement/refraction, chromatic aberration, glass controls, screenshot QA, clean-edge fixes, and browser fallbacks. Use when the user asks for Apple Liquid Glass, 苹果液态玻璃, glassmorphism, frosted glass, SVG filter, feDisplacementMap, backdrop-filter, translucent panels, glossy controls, or premium web visual refinement.
+description: Apple Liquid Glass frontend design and implementation guidance for web UI polish, SVG displacement/refraction, chromatic aberration, glass controls, screenshot QA, clean-edge fixes, native Apple API guardrails, and browser fallbacks. Use when the user asks for Apple Liquid Glass, 苹果液态玻璃, glassmorphism, frosted glass, SVG filter, feDisplacementMap, backdrop-filter, translucent panels, glossy controls, native Liquid Glass APIs, or premium visual refinement.
 ---
 
 # Liquid Glass Design
@@ -30,6 +30,18 @@ Use these when judging whether the result is real Liquid Glass or just old glass
 - Kube CSS/SVG article: web recreation needs `backdrop-filter: url(#filter)` plus SVG displacement/refraction maps: `https://kube.io/blog/liquid-glass-css-svg/`
 - CSS-Tricks realistic glass: SVG filters can stack shadow, blur, and distortion into one optical layer: `https://css-tricks.com/making-a-realistic-glass-effect-with-svg/`
 - Reference repos to inspect before serious implementation: `rdev/liquid-glass-react`, `nikdelvin/liquid-glass`, `lucaperullo/simple-liquid-glass`, `Leonxlnx/liquid-glass`.
+- Native comparison reference: `affaan-m/ECC/skills/liquid-glass-design` is iOS/SwiftUI/UIKit focused and is useful for reminding web agents not to fake native APIs with browser CSS: `https://github.com/affaan-m/ECC/blob/main/skills/liquid-glass-design/SKILL.md`
+
+## Native Apple API Guardrail
+
+Use this skill as web-first Liquid Glass guidance. If the target is a native Apple app, route to the platform before CSS/SVG:
+
+- SwiftUI: prefer standard controls/toolbars first, then `glassEffect(_:in:)`, `GlassEffectContainer`, `Glass`, and glass button styles when the deployed SDK supports them.
+- UIKit: prefer `UIGlassEffect`, `UIGlassContainerEffect`, and `UIVisualEffectView`-based composition when available.
+- AppKit/WidgetKit: use system-provided materials and current Apple guidance for the target OS instead of porting web filters.
+- WebView or browser UI: use the CSS/SVG recipes in this skill, with fallbacks.
+
+Do not paste CSS/SVG refraction into a native SwiftUI/UIKit request unless the surface is actually web-rendered. Do not copy native API snippets from external repos without checking Apple documentation for the target SDK.
 
 ## Visual Recipe
 
